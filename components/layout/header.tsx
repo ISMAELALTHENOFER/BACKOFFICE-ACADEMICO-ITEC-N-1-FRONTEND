@@ -62,11 +62,11 @@ export default function Header() {
     switch (role) {
       case "ADMIN":
         return "default"
-      case "ADMINISTRATIVO":
+      case "STAFF":
         return "secondary"
-      case "ALUMNO":
+      case "STUDENT":
         return "outline"
-      case "PROFESOR":
+      case "TEACHER":
         return "secondary"
       default:
         return "secondary"

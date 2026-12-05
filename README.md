@@ -89,9 +89,9 @@ El sidebar muestra opciones según el rol del usuario autenticado:
 | Rol | Acceso |
 |---|---|
 | `ADMIN` | Acceso completo |
-| `PRECEPTOR` | Alumnos, asistencia, comisiones |
-| `PROFESOR` | Materias, calificaciones |
-| `ALUMNO` | Vista de sus propios datos |
+| `STAFF` | Alumnos, asistencia, comisiones |
+| `TEACHER` | Materias, calificaciones |
+| `STUDENT` | Vista de sus propios datos |
 
 ## Páginas disponibles
 

@@ -35,8 +35,9 @@ class ApiClient {
     try {
       const response = await fetch(url, config)
 
-      // Sesión inválida/expirada → limpiamos y mandamos a /login
-      if (response.status === 401) {
+      // Sesión inválida/expirada → limpiamos y mandamos a /login.
+      // En /auth/login un 401 son credenciales incorrectas: cae al manejo genérico con meta.operation.
+      if (response.status === 401 && endpoint !== "/auth/login") {
         if (typeof window !== "undefined") {
           localStorage.removeItem("token")
           // borrar la cookie del lado del cliente también, por las dudas

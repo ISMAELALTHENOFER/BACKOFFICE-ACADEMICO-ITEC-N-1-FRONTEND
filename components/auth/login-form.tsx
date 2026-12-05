@@ -33,7 +33,7 @@ export default function LoginForm() {
       router.push("/dashboard")
     } catch (err) {
       console.error("Login error:", err)
-      toast.error("Credenciales inválidas.")
+      toast.error(err instanceof Error ? err.message : "Credenciales inválidas.")
       setError("Credenciales inválidas. Por favor, verifique su usuario y contraseña.")
     } finally {
       setIsLoading(false)
