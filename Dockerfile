@@ -1,6 +1,5 @@
 # ============================================
 # Stage: dev — Node 18 para hot reload (Fast Refresh)
-#        Se usa con docker-compose.override.yml
 # ============================================
 FROM node:20-alpine AS dev
 
@@ -38,7 +37,7 @@ RUN npm ci --legacy-peer-deps
 
 COPY . .
 
-ARG NEXT_PUBLIC_API_URL=http://backend:8081
+ARG NEXT_PUBLIC_API_URL=http://localhost:8081
 ARG NEXT_PUBLIC_FRONTEND_URL=http://localhost:3000
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_FRONTEND_URL=$NEXT_PUBLIC_FRONTEND_URL

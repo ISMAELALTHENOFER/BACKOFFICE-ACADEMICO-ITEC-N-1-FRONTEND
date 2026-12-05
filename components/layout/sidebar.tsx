@@ -22,15 +22,15 @@ import {
 import { useAuth } from "@/hooks/use-auth"
 
 const navigation = [
-  { name: "Dashboard", href: "/dashboard", icon: Home, roles: ["ADMIN", "ADMINISTRATIVO", "PROFESOR", "ALUMNO"] },
-  { name: "Alumnos", href: "/dashboard/alumnos", icon: Users, roles: ["ADMIN", "ADMINISTRATIVO"] },
+  { name: "Dashboard", href: "/dashboard", icon: Home, roles: ["ADMIN", "STAFF", "TEACHER", "STUDENT"] },
+  { name: "Alumnos", href: "/dashboard/alumnos", icon: Users, roles: ["ADMIN", "STAFF"] },
   { name: "Profesores", href: "/dashboard/profesores", icon: GraduationCap, roles: ["ADMIN"] },
-  { name: "Materias", href: "/dashboard/materias", icon: BookOpen, roles: ["ADMIN", "ADMINISTRATIVO"] },
-  { name: "Comisiones", href: "/dashboard/comisiones", icon: Calendar, roles: ["ADMIN", "ADMINISTRATIVO"] },
-  { name: "Asistencias", href: "/dashboard/asistencias", icon: UserCheck, roles: ["ADMIN", "ADMINISTRATIVO", "PROFESOR"] },
-  { name: "Calificaciones", href: "/dashboard/calificaciones", icon: ClipboardCheck, roles: ["ADMIN", "ADMINISTRATIVO", "PROFESOR"], },
-  { name: "Reportes", href: "/dashboard/reportes", icon: BarChart3, roles: ["ADMIN", "ADMINISTRATIVO"] },
-  { name: "Certificados", href: "/dashboard/certificados", icon: FileText, roles: ["ADMIN", "ADMINISTRATIVO"] },
+  { name: "Materias", href: "/dashboard/materias", icon: BookOpen, roles: ["ADMIN", "STAFF"] },
+  { name: "Comisiones", href: "/dashboard/comisiones", icon: Calendar, roles: ["ADMIN", "STAFF"] },
+  { name: "Asistencias", href: "/dashboard/asistencias", icon: UserCheck, roles: ["ADMIN", "STAFF", "TEACHER"] },
+  { name: "Calificaciones", href: "/dashboard/calificaciones", icon: ClipboardCheck, roles: ["ADMIN", "STAFF", "TEACHER"], },
+  { name: "Reportes", href: "/dashboard/reportes", icon: BarChart3, roles: ["ADMIN", "STAFF"] },
+  { name: "Certificados", href: "/dashboard/certificados", icon: FileText, roles: ["ADMIN", "STAFF"] },
   { name: "Configuración", href: "/dashboard/configuraciones", icon: Settings, roles: ["ADMIN"] },
 ]
 
