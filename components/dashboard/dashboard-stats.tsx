@@ -1,64 +1,59 @@
 "use client"
 
+import Link from "next/link"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Users, GraduationCap, BookOpen, TrendingUp } from "lucide-react"
+import { BookOpen, Calendar, GraduationCap, Users, type LucideIcon } from "lucide-react"
+import { useAuth } from "@/hooks/use-auth"
+import { useCommissions } from "@/hooks/use-commissions"
+import { useFetch } from "@/hooks/use-fetch"
+import type { StudentResponse, SubjectResponse } from "@/lib/types"
 
-const stats = [
-  {
-    title: "Total Alumnos",
-    value: "1,234",
-    change: "+12%",
-    changeType: "positive" as const,
-    icon: Users,
-  },
-  {
-    title: "Profesores Activos",
-    value: "89",
-    change: "+3%",
-    changeType: "positive" as const,
-    icon: GraduationCap,
-  },
-  {
-    title: "Materias",
-    value: "45",
-    change: "0%",
-    changeType: "neutral" as const,
-    icon: BookOpen,
-  },
-  {
-    title: "Promedio General",
-    value: "7.8",
-    change: "+0.2",
-    changeType: "positive" as const,
-    icon: TrendingUp,
-  },
-]
+function StatCard({ title, value, icon: Icon, href }: { title: string; value: number | undefined; icon: LucideIcon; href: string }) {
+  return (
+    <Link href={href}>
+      <Card className="hover:shadow-md transition-shadow">
+        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+          <CardTitle className="text-sm font-medium text-gray-600">{title}</CardTitle>
+          <Icon className="h-4 w-4 text-gray-400" />
+        </CardHeader>
+        <CardContent>
+          <div className="text-2xl font-bold">{value ?? "—"}</div>
+        </CardContent>
+      </Card>
+    </Link>
+  )
+}
 
 export default function DashboardStats() {
+  const { user } = useAuth()
+  const isManager = user?.role === "ADMIN" || user?.role === "STAFF"
+  const canSeeCommissions = isManager || user?.role === "TEACHER"
+
+  // Each list is only requested when the role is allowed to read it.
+  const students = useFetch<StudentResponse[]>(isManager ? "/students" : null)
+  const teachers = useFetch<StudentResponse[]>(isManager ? "/teachers" : null)
+  const subjects = useFetch<SubjectResponse[]>(isManager ? "/subjects" : null)
+  const commissions = useCommissions()
+
+  if (!canSeeCommissions) return null
+
+  const active = (list: { status: string }[] | null) => list?.filter((x) => x.status === "ACTIVE").length
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      {stats.map((stat) => (
-        <Card key={stat.title}>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">{stat.title}</CardTitle>
-            <stat.icon className="h-4 w-4 text-gray-400" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stat.value}</div>
-            <p
-              className={`text-xs ${
-                stat.changeType === "positive"
-                  ? "text-green-600"
-                  : stat.changeType === "negative"
-                    ? "text-red-600"
-                    : "text-gray-600"
-              }`}
-            >
-              {stat.change} desde el mes pasado
-            </p>
-          </CardContent>
-        </Card>
-      ))}
+      {isManager && (
+        <>
+          <StatCard title="Alumnos activos" value={active(students.data)} icon={Users} href="/dashboard/alumnos" />
+          <StatCard title="Profesores activos" value={active(teachers.data)} icon={GraduationCap} href="/dashboard/profesores" />
+          <StatCard title="Materias activas" value={active(subjects.data)} icon={BookOpen} href="/dashboard/materias" />
+        </>
+      )}
+      <StatCard
+        title={isManager ? "Comisiones" : "Mis comisiones"}
+        value={commissions.data?.length}
+        icon={Calendar}
+        href="/dashboard/comisiones"
+      />
     </div>
   )
 }
