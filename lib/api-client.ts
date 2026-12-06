@@ -78,7 +78,7 @@ class ApiClient {
     link.href = url
     link.download = filename
     link.click()
-    URL.revokeObjectURL(url)
+    setTimeout(() => URL.revokeObjectURL(url), 1000) // revoking right away can cancel the download in some browsers
   }
 }
 
