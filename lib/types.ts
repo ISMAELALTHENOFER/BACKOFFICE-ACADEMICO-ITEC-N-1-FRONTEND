@@ -189,15 +189,3 @@ export type AcademicStatus = {
     justified: number
   }[]
 }
-
-// Legacy mock shape still used by components/students/students-table.tsx.
-export interface Student {
-  id: number
-  name: string
-  dni: string
-  email: string
-  phone: string
-  enrollmentDate: string
-  status: "ACTIVE" | "INACTIVE"
-  academicStatus: "REGULAR" | "IRREGULAR"
-}
