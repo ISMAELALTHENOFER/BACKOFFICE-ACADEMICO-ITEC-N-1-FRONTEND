@@ -1,6 +1,5 @@
 import DashboardStats from "@/components/dashboard/dashboard-stats"
 import RecentActivity from "@/components/dashboard/recent-activity"
-import AcademicChart from "@/components/dashboard/academic-chart"
 
 export default function DashboardPage() {
   return (
@@ -10,11 +9,7 @@ export default function DashboardPage() {
       </div>
 
       <DashboardStats />
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <AcademicChart />
-        <RecentActivity />
-      </div>
+      <RecentActivity />
     </div>
   )
 }
