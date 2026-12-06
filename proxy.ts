@@ -41,5 +41,5 @@ export function proxy(req: NextRequest) {
 
 export const config = {
   // Incluimos /login para que aplique la regla de "si ya estás logueado, mandá al dashboard"
-  matcher: ["/", "/login", "/dashboard/:path*", "/materias/:path*", "/alumnos/:path*", "/profesores/:path*", "/seleccionar-rol"],
+  matcher: ["/", "/login", "/dashboard/:path*", "/seleccionar-rol"],
 }

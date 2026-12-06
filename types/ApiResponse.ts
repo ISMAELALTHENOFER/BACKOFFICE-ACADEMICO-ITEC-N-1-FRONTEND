@@ -1,8 +1,8 @@
 export type ApiResponse<T> = {
-  meta?: {
+  meta: {
     method: string
     operation: string
   }
   data: T
-  errors?: any[]
+  errors: string[]
 }
