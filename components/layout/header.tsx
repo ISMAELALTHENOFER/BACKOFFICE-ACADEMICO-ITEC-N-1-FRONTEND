@@ -13,9 +13,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { LogOut, User } from "lucide-react"
+import { useAuth } from "@/hooks/use-auth"
 
 export default function Header() {
   const router = useRouter()
+  const { logout } = useAuth()
   const [mounted, setMounted] = useState(false)
   const [userData, setUserData] = useState({
     username: "",
@@ -50,13 +52,6 @@ export default function Header() {
     )
   }
 
-  const handleLogout = () => {
-    // limpiar storage
-    localStorage.clear()
-    // borrar cookie (mismos atributos con los que fue creada)
-    document.cookie = "auth-token=; Path=/; Max-Age=0; SameSite=Lax"
-    router.push("/login")
-  }
 
   const getRoleBadgeVariant = (role: string) => {
     switch (role) {
@@ -95,11 +90,11 @@ export default function Header() {
             <DropdownMenuContent align="end" className="w-56">
               <DropdownMenuLabel>Mi Cuenta</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => router.push("/perfil")}>
+              <DropdownMenuItem onClick={() => router.push("/dashboard/perfil")}>
                 <User className="mr-2 h-4 w-4" />
                 Perfil
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={handleLogout}>
+              <DropdownMenuItem onClick={logout}>
                 <LogOut className="mr-2 h-4 w-4" />
                 Cerrar Sesión
               </DropdownMenuItem>
