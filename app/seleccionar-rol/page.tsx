@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { useAuth } from "@/hooks/use-auth"
+import { roleLabels } from "@/lib/labels"
+import type { Role } from "@/lib/types"
 
 export default function SeleccionarRolPage() {
   const [roles, setRoles] = useState<string[]>([])
@@ -68,7 +70,7 @@ export default function SeleccionarRolPage() {
       <CardContent className="space-y-4">
         {roles.map((rol) => (
           <Button key={rol} className="w-full" onClick={() => handleRoleSelect(rol)}>
-            {rol}
+            {roleLabels[rol as Role] ?? rol}
           </Button>
         ))}
       </CardContent>
