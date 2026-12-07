@@ -2,7 +2,6 @@
 
 import { useRouter } from "next/navigation"
 import { useCallback, createContext, useContext, useEffect, useState } from "react"
-import { useLocalStorage } from "react-use"
 import { jwtDecode } from "jwt-decode"
 import { LoginRequest } from "@/types/LoginRequest"
 import { LoginResponse } from "@/types/LoginResponse"
@@ -19,7 +18,6 @@ export type AuthUser = {
 }
 
 type AuthContextType = {
-  token: string | null
   user: AuthUser | null
   login: (username: string, password: string) => Promise<void>
   logout: () => void
@@ -29,7 +27,6 @@ type AuthContextType = {
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
-  const [token, setToken] = useLocalStorage<string | null>("token", null)
   const [user, setUser] = useState<AuthUser | null>(null)
   const router = useRouter()
 
@@ -78,7 +75,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       if (!receivedToken) throw new Error("Token vacío")
 
       // Guardar token
-      setToken(receivedToken)
       localStorage.setItem("token", receivedToken)
 
       // 👇 CLAVE: cookie que ve tu middleware/SSR
@@ -115,12 +111,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         router.replace("/dashboard")
       }
     },
-    [setToken, router]
+    [router]
   )
 
   // LOGOUT: borrar cookie + storage
   const logout = useCallback(() => {
-    setToken(null)
     setUser(null)
 
     // Borrar cookie con los mismos atributos usados al crearla
@@ -128,10 +123,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
     localStorage.clear()
     router.replace("/login")
-  }, [setToken, router])
+  }, [router])
 
   return (
-    <AuthContext.Provider value={{ token, user, login, logout, setUser }}>
+    <AuthContext.Provider value={{ user, login, logout, setUser }}>
       {children}
     </AuthContext.Provider>
   )
