@@ -1,17 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
-import { buttonVariants } from "@/components/ui/button"
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Button } from "@/components/ui/button"
 
 type ConfirmOptions = { title: string; description: string; confirmLabel?: string; destructive?: boolean }
 type Request = ConfirmOptions & { resolve: (ok: boolean) => void }
@@ -37,29 +28,27 @@ export function ConfirmDialogHost() {
     }
   }, [])
 
-  // Resolving twice is harmless: the action click and the close event both land here.
   const close = (ok: boolean) => {
     request?.resolve(ok)
     setOpen(false)
   }
 
   return (
-    <AlertDialog open={open} onOpenChange={(o) => !o && close(false)}>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>{request?.title}</AlertDialogTitle>
-          <AlertDialogDescription>{request?.description}</AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>Cancelar</AlertDialogCancel>
-          <AlertDialogAction
-            className={request?.destructive ? buttonVariants({ variant: "destructive" }) : undefined}
-            onClick={() => close(true)}
-          >
+    <Dialog open={open} onOpenChange={(o) => !o && close(false)}>
+      <DialogContent role="alertdialog" className="max-w-md">
+        <DialogHeader>
+          <DialogTitle>{request?.title}</DialogTitle>
+          <DialogDescription>{request?.description}</DialogDescription>
+        </DialogHeader>
+        <DialogFooter className="gap-2 sm:gap-0">
+          <Button variant="outline" onClick={() => close(false)}>
+            Cancelar
+          </Button>
+          <Button variant={request?.destructive ? "destructive" : "default"} onClick={() => close(true)}>
             {request?.confirmLabel ?? "Confirmar"}
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   )
 }
