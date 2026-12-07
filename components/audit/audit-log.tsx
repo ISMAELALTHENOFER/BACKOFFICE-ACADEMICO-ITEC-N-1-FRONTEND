@@ -82,7 +82,7 @@ export default function AuditLog() {
               {!loading &&
                 data?.map((entry) => (
                   <TableRow key={entry.id}>
-                    <TableCell className="whitespace-nowrap">{entry.date.replace("T", " ")}</TableCell>
+                    <TableCell className="whitespace-nowrap">{entry.date.replace("T", " ").slice(0, 16)}</TableCell>
                     <TableCell>{entry.username}</TableCell>
                     <TableCell>{entry.action}</TableCell>
                     <TableCell>

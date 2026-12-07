@@ -104,7 +104,7 @@ export default function FinalRecordsPanel() {
                         <Badge variant={record.status === "OPEN" ? "default" : "secondary"}>{recordStatusLabels[record.status]}</Badge>
                       </TableCell>
                       <TableCell className="text-sm text-gray-600">
-                        {record.closedAt ? `${record.closedAt.replace("T", " ")} por ${record.closedBy}` : "—"}
+                        {record.closedAt ? `${record.closedAt.replace("T", " ").slice(0, 16)} por ${record.closedBy}` : "—"}
                       </TableCell>
                       <TableCell>
                         <div className="flex gap-2">
