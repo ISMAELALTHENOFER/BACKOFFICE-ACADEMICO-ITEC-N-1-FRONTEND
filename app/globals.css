@@ -1,11 +1,76 @@
-/* globals.css */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Animaciones adicionales (opcional) */
-@layer utilities {
-  .fade-in {
-    animation: fadeIn 0.5s ease-in-out;
+/* Theme tokens consumed by the shadcn/ui components (HSL channels). */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 226 71% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 94%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 40%;
+    --accent: 226 60% 95%;
+    --accent-foreground: 226 71% 30%;
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 86%;
+    --input: 220 13% 78%;
+    --ring: 226 71% 40%;
+    --radius: 0.5rem;
   }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-gray-50 text-foreground antialiased;
+  }
+
+  /* Hand cursor on everything clickable; not-allowed when it is disabled. */
+  button:not(:disabled),
+  [role="button"],
+  [role="menuitem"],
+  [role="menuitemradio"],
+  [role="menuitemcheckbox"],
+  [role="option"],
+  [role="tab"],
+  [role="checkbox"],
+  [role="radio"],
+  [role="switch"],
+  [role="combobox"],
+  select:not(:disabled),
+  summary,
+  label:has(input:not(:disabled)),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="date"]:not(:disabled),
+  input[type="file"]:not(:disabled) {
+    cursor: pointer;
+  }
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled,
+  [aria-disabled="true"],
+  [data-disabled] {
+    cursor: not-allowed;
+  }
+}
+
+/* Sonner's rich colors fall just under 4.5:1 on their tinted backgrounds; darken the text. */
+html [data-sonner-toaster][data-sonner-theme="light"] {
+  --success-text: hsl(140 100% 22%);
+  --error-text: hsl(0 85% 38%);
+  --warning-text: hsl(31 92% 30%);
+  --info-text: hsl(210 92% 35%);
 }

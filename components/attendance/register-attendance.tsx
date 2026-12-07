@@ -65,7 +65,12 @@ export default function RegisterAttendance({
       "Asistencia registrada"
     )
     setSaving(false)
-    if (ok) onSaved()
+    if (ok) {
+      // Start the next class from a clean form.
+      setDate("")
+      setMarks(Object.fromEntries(roster.map((r) => [r.enrollmentId, "PRESENT" as Mark])))
+      onSaved()
+    }
   }
 
   return (

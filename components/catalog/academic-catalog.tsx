@@ -29,7 +29,7 @@ export default function AcademicCatalog() {
           columns={[
             { label: "Nombre", render: (p) => p.name },
             { label: "Carrera", render: (p) => careerName(p.careerId) },
-            { label: "Vigencia", render: (p) => `${p.startDate} a ${p.endDate}` },
+            { label: "Vigencia", render: (p) => p.endDate ? `${p.startDate} a ${p.endDate}` : `Desde ${p.startDate}` },
           ]}
           fields={[
             {

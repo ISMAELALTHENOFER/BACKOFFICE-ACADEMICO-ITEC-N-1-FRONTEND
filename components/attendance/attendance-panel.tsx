@@ -13,6 +13,7 @@ import { useAuth } from "@/hooks/use-auth"
 import { useCommissions } from "@/hooks/use-commissions"
 import { useFetch } from "@/hooks/use-fetch"
 import { useRoster } from "@/hooks/use-roster"
+import { confirmDialog } from "@/components/common/confirm-dialog"
 import apiClient from "@/lib/api-client"
 import { runAction } from "@/lib/actions"
 import type { CourseConditionResponse, ScheduleResponse, TimeSlotResponse } from "@/lib/types"
@@ -37,13 +38,18 @@ export default function AttendancePanel() {
   }
 
   const close = async () => {
-    if (!confirm("Al cerrar la asistencia se calcula la condición final de cada alumno. ¿Continuar?")) return
+    const ok = await confirmDialog({
+      title: "Cerrar asistencia",
+      description: "Se calcula la condición final de cada alumno y ya no se podrá registrar asistencia.",
+      confirmLabel: "Cerrar asistencia",
+    })
+    if (!ok) return
     // The new course statuses show up in the roster after reloading.
-    const ok = await runAction(
+    const closed = await runAction(
       () => apiClient.post<CourseConditionResponse[]>(`/commissions/${commissionId}/attendance/close`),
       "Asistencia cerrada: se calculó la condición de cada alumno"
     )
-    if (ok) afterStatusChange()
+    if (closed) afterStatusChange()
   }
 
   const reopen = async (reason: string) => {

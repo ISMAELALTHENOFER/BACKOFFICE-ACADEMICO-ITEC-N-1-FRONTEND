@@ -52,7 +52,7 @@ export default function RecentActivity() {
                 </p>
                 <p className="text-xs text-gray-500">por {entry.username}</p>
               </div>
-              <div className="text-xs text-gray-400">{entry.date.replace("T", " ").slice(0, 16)}</div>
+              <div className="text-xs text-gray-500">{entry.date.replace("T", " ").slice(0, 16)}</div>
             </div>
           ))}
         </div>

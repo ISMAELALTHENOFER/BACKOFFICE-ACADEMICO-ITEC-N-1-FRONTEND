@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { roleLabels } from '@/lib/labels'
+import type { Role } from '@/lib/types'
 
 export default function PerfilPage() {
   const [usuario, setUsuario] = useState({
@@ -40,12 +42,12 @@ export default function PerfilPage() {
         <p className="mb-2"><strong>Usuario:</strong> {usuario.username}</p>
         <p className="mb-2"><strong>Email:</strong> {usuario.email}</p>
         <p className="mb-2"><strong>Teléfono:</strong> {usuario.telefono}</p>
-        <p className="mb-2"><strong>Rol seleccionado:</strong> {usuario.rolSeleccionado}</p>
+        <p className="mb-2"><strong>Rol seleccionado:</strong> {roleLabels[usuario.rolSeleccionado as Role] ?? usuario.rolSeleccionado}</p>
         <div className="mb-2">
           <strong>Roles disponibles:</strong>
           <ul className="list-disc list-inside">
             {usuario.roles.length > 0 ? (
-              usuario.roles.map((rol, idx) => <li key={idx}>{rol}</li>)
+              usuario.roles.map((rol, idx) => <li key={idx}>{roleLabels[rol as Role] ?? rol}</li>)
             ) : (
               <li>No se encontraron roles</li>
             )}

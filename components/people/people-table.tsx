@@ -11,6 +11,7 @@ import PageHeader from "@/components/common/page-header"
 import PersonFormDialog from "@/components/people/person-form-dialog"
 import { Edit, Plus, Search, Trash2 } from "lucide-react"
 import { useFetch } from "@/hooks/use-fetch"
+import { confirmDialog } from "@/components/common/confirm-dialog"
 import apiClient from "@/lib/api-client"
 import { runAction } from "@/lib/actions"
 import type { StudentResponse } from "@/lib/types"
@@ -45,7 +46,13 @@ export default function PeopleTable({
   }
 
   const remove = async (person: StudentResponse) => {
-    if (!confirm(`¿Dar de baja a ${person.name} ${person.lastName}?`)) return
+    const ok = await confirmDialog({
+      title: "Dar de baja",
+      description: `¿Dar de baja a ${person.name} ${person.lastName}?`,
+      confirmLabel: "Dar de baja",
+      destructive: true,
+    })
+    if (!ok) return
     if (await runAction(() => apiClient.delete(`${endpoint}/${person.id}`), `${entityLabel} dado de baja`)) reload()
   }
 

@@ -13,6 +13,7 @@ import UserFormDialog from "@/components/users/user-form-dialog"
 import PasswordDialog from "@/components/users/password-dialog"
 import { Edit, KeyRound, Plus, Power, Search } from "lucide-react"
 import { useFetch } from "@/hooks/use-fetch"
+import { confirmDialog } from "@/components/common/confirm-dialog"
 import apiClient from "@/lib/api-client"
 import { runAction } from "@/lib/actions"
 import { roleLabels } from "@/lib/labels"
@@ -37,6 +38,16 @@ export default function UsersTable() {
   }
 
   const toggleStatus = async (user: UserResponse) => {
+    if (
+      user.active &&
+      !(await confirmDialog({
+        title: "Desactivar usuario",
+        description: `${user.username} no podrá iniciar sesión hasta que se lo vuelva a activar.`,
+        confirmLabel: "Desactivar",
+        destructive: true,
+      }))
+    )
+      return
     const ok = await runAction(
       () => apiClient.patch(`/users/${user.id}/status`, { active: !user.active }),
       user.active ? "Usuario desactivado" : "Usuario activado"
