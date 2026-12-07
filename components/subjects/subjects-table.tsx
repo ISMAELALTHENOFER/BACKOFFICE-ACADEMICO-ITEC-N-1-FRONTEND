@@ -13,6 +13,7 @@ import SubjectFormDialog from "@/components/subjects/subject-form-dialog"
 import PrerequisitesDialog from "@/components/subjects/prerequisites-dialog"
 import { Edit, ListTree, Plus, Search, Trash2 } from "lucide-react"
 import { useFetch } from "@/hooks/use-fetch"
+import { confirmDialog } from "@/components/common/confirm-dialog"
 import apiClient from "@/lib/api-client"
 import { runAction } from "@/lib/actions"
 import type { StudyPlanResponse, SubjectResponse } from "@/lib/types"
@@ -40,7 +41,13 @@ export default function SubjectsTable() {
   }
 
   const remove = async (subject: SubjectResponse) => {
-    if (!confirm(`¿Dar de baja la materia ${subject.name}?`)) return
+    const ok = await confirmDialog({
+      title: "Dar de baja la materia",
+      description: `¿Dar de baja la materia ${subject.name}?`,
+      confirmLabel: "Dar de baja",
+      destructive: true,
+    })
+    if (!ok) return
     if (await runAction(() => apiClient.delete(`/subjects/${subject.id}`), "Materia dada de baja")) reload()
   }
 

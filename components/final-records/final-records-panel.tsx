@@ -16,6 +16,7 @@ import { Plus } from "lucide-react"
 import { useAuth } from "@/hooks/use-auth"
 import { useFetch } from "@/hooks/use-fetch"
 import { useRoster } from "@/hooks/use-roster"
+import { confirmDialog } from "@/components/common/confirm-dialog"
 import apiClient from "@/lib/api-client"
 import { runAction } from "@/lib/actions"
 import { recordStatusLabels } from "@/lib/labels"
@@ -46,7 +47,12 @@ export default function FinalRecordsPanel() {
   }
 
   const close = async (record: FinalRecordView) => {
-    if (!confirm("Al cerrar el acta no se pueden cargar más notas. ¿Continuar?")) return
+    const ok = await confirmDialog({
+      title: "Cerrar acta",
+      description: "Una vez cerrada no se podrán cargar ni modificar notas.",
+      confirmLabel: "Cerrar acta",
+    })
+    if (!ok) return
     if (await runAction(() => apiClient.post(`/final-records/${record.id}/close`), "Acta cerrada")) {
       records.reload()
       roster.reload()

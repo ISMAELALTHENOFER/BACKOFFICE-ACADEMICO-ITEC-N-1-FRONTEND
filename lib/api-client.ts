@@ -13,6 +13,7 @@ class ApiClient {
   private async send(endpoint: string, options: RequestInit = {}): Promise<Response> {
     const token = typeof window !== "undefined" ? localStorage.getItem("token") : null
 
+    // fetch only rejects on network failure; its message ("Failed to fetch") is not user-facing.
     const response = await fetch(`${this.baseURL}${endpoint}`, {
       ...options,
       headers: {
@@ -20,6 +21,8 @@ class ApiClient {
         ...(token && { Authorization: `Bearer ${token}` }),
         ...(options.headers || {}),
       },
+    }).catch(() => {
+      throw new Error("No se pudo conectar con el servidor. Verificá tu conexión e intentá de nuevo.")
     })
 
     // Invalid/expired session → clear and go to /login.

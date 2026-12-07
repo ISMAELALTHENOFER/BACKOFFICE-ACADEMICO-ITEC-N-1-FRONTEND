@@ -8,6 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import TableState from "@/components/common/table-state"
 import { Plus, Trash2 } from "lucide-react"
 import { useFetch } from "@/hooks/use-fetch"
+import { confirmDialog } from "@/components/common/confirm-dialog"
 import apiClient from "@/lib/api-client"
 import { runAction } from "@/lib/actions"
 import type { PrerequisiteResponse, SubjectResponse } from "@/lib/types"
@@ -75,12 +76,19 @@ export default function PrerequisitesDialog({
                       variant="ghost"
                       size="sm"
                       title="Quitar"
-                      onClick={() =>
-                        change(
-                          () => apiClient.delete<PrerequisiteResponse[]>(`/subjects/${subject!.id}/prerequisites/${p.id}`),
-                          "Correlativa quitada"
-                        )
-                      }
+                      onClick={async () => {
+                        const ok = await confirmDialog({
+                          title: "Quitar correlativa",
+                          description: `¿Quitar ${p.name} de las correlativas de ${subject!.name}?`,
+                          confirmLabel: "Quitar",
+                          destructive: true,
+                        })
+                        if (ok)
+                          change(
+                            () => apiClient.delete<PrerequisiteResponse[]>(`/subjects/${subject!.id}/prerequisites/${p.id}`),
+                            "Correlativa quitada"
+                          )
+                      }}
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
