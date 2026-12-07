@@ -14,6 +14,8 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { LogOut, User } from "lucide-react"
 import { useAuth } from "@/hooks/use-auth"
+import { roleLabels } from "@/lib/labels"
+import type { Role } from "@/lib/types"
 
 export default function Header() {
   const router = useRouter()
@@ -77,7 +79,7 @@ export default function Header() {
 
         <div className="flex items-center space-x-4">
           <Badge variant={getRoleBadgeVariant(userData.role)}>
-            <span className="hidden md:inline">ROL: {userData.role}</span>
+            <span className="hidden md:inline">ROL: {roleLabels[userData.role as Role] ?? userData.role}</span>
           </Badge>
 
           <DropdownMenu>

@@ -33,7 +33,7 @@ export default function DashboardStats() {
   const students = useFetch<StudentResponse[]>(isManager ? "/students" : null)
   const teachers = useFetch<StudentResponse[]>(isManager ? "/teachers" : null)
   const subjects = useFetch<SubjectResponse[]>(isManager ? "/subjects" : null)
-  const commissions = useCommissions()
+  const commissions = useCommissions(canSeeCommissions)
 
   if (!canSeeCommissions) return null
 

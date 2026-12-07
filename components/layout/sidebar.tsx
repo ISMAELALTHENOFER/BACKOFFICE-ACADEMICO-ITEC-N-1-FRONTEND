@@ -1,8 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import {
@@ -47,6 +47,15 @@ export default function Sidebar() {
   const { user } = useAuth()
 
   const filteredNavigation = navigation.filter((item) => user?.role && item.roles.includes(user.role))
+
+  // Send the user back to the dashboard when they open, by URL, a module their role cannot use.
+  // The backend still rejects the requests; this only avoids showing an empty screen.
+  const router = useRouter()
+  const forbidden =
+    !!user?.role && navigation.some((item) => item.href !== "/dashboard" && pathname.startsWith(item.href) && !item.roles.includes(user.role))
+  useEffect(() => {
+    if (forbidden) router.replace("/dashboard")
+  }, [forbidden, router])
 
   return (
     <div className={cn("bg-white shadow-lg transition-all duration-300 ease-in-out", collapsed ? "w-16" : "w-64")}>

@@ -11,6 +11,7 @@ import ExamFormDialog from "@/components/grades/exam-form-dialog"
 import ExamGrades from "@/components/grades/exam-grades"
 import { Plus } from "lucide-react"
 import { useAuth } from "@/hooks/use-auth"
+import { useCommissions } from "@/hooks/use-commissions"
 import { useFetch } from "@/hooks/use-fetch"
 import { useRoster } from "@/hooks/use-roster"
 import { assessmentTypeLabels } from "@/lib/labels"
@@ -23,9 +24,17 @@ export default function ExamsPanel() {
   const [selectedId, setSelectedId] = useState<number | null>(null)
   const [formOpen, setFormOpen] = useState(false)
 
+  const commission = useCommissions().data?.find((c) => c.id === Number(commissionId))
+  // The backend rejects new exams and grade changes once the commission attendance is closed.
+  const canEdit = isTeacher && !!commission && !commission.attendanceClosed
+
   const exams = useFetch<ExamView[]>(commissionId ? `/exams?commissionId=${commissionId}` : null)
   const roster = useRoster(commissionId)
   const selected = exams.data?.find((e) => e.id === selectedId) ?? null
+  const makeupLabel = (id: number | null) => {
+    const original = id ? exams.data?.find((e) => e.id === id) : null
+    return original ? `${original.date} - ${original.description}` : "—"
+  }
 
   return (
     <div className="space-y-6">
@@ -33,8 +42,7 @@ export default function ExamsPanel() {
         title="Calificaciones"
         description="Evaluaciones de cada comisión y sus notas"
         actions={
-          isTeacher &&
-          commissionId && (
+          canEdit && (
             <Button onClick={() => setFormOpen(true)}>
               <Plus className="h-4 w-4 mr-2" />
               Nueva evaluación
@@ -55,6 +63,9 @@ export default function ExamsPanel() {
         <Card>
           <CardHeader>
             <CardTitle>Evaluaciones</CardTitle>
+            {isTeacher && commission?.attendanceClosed && (
+              <p className="text-sm text-gray-600">La asistencia de la comisión está cerrada: las notas quedan en solo lectura.</p>
+            )}
           </CardHeader>
           <CardContent>
             <Table>
@@ -81,10 +92,10 @@ export default function ExamsPanel() {
                       <TableCell>{assessmentTypeLabels[exam.type]}</TableCell>
                       <TableCell>{exam.date}</TableCell>
                       <TableCell>{exam.description}</TableCell>
-                      <TableCell>{exam.makeupOfId ? `#${exam.makeupOfId}` : "—"}</TableCell>
+                      <TableCell>{makeupLabel(exam.makeupOfId)}</TableCell>
                       <TableCell>
                         <Button variant="outline" size="sm" onClick={() => setSelectedId(exam.id)}>
-                          {isTeacher ? "Cargar notas" : "Ver notas"}
+                          {canEdit ? "Cargar notas" : "Ver notas"}
                         </Button>
                       </TableCell>
                     </TableRow>
@@ -95,9 +106,9 @@ export default function ExamsPanel() {
         </Card>
       )}
 
-      {selected && <ExamGrades key={selected.id} exam={selected} roster={roster.data ?? []} canEdit={isTeacher} />}
+      {selected && <ExamGrades key={selected.id} exam={selected} roster={roster.data ?? []} canEdit={canEdit} />}
 
-      {isTeacher && (
+      {canEdit && (
         <ExamFormDialog
           open={formOpen}
           commissionId={commissionId}

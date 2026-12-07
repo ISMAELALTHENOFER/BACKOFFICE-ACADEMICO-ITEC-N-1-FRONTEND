@@ -26,7 +26,8 @@ export default function EnrollmentsTable() {
   if (studentId) params.set("studentId", studentId)
   const query = params.toString()
 
-  const { data, loading, error, reload } = useFetch<EnrollmentResponse[]>(`/enrollments${query ? `?${query}` : ""}`)
+  // The API requires a commission or student filter.
+  const { data, loading, error, reload } = useFetch<EnrollmentResponse[]>(query ? `/enrollments?${query}` : null)
   const students = useFetch<StudentResponse[]>("/students")
   const commissions = useCommissions()
 
@@ -49,7 +50,7 @@ export default function EnrollmentsTable() {
           <div className="flex flex-wrap gap-2">
             <CommissionSelect value={commissionId} onChange={setCommissionId} />
             <NativeSelect className="max-w-xs" value={studentId} onChange={(e) => setStudentId(e.target.value)}>
-              <option value="">Todos los alumnos</option>
+              <option value="">Filtrar por alumno...</option>
               {students.data?.map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.lastName}, {s.name}
@@ -71,7 +72,13 @@ export default function EnrollmentsTable() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              <TableState colSpan={6} loading={loading} error={error} empty={(data ?? []).length === 0} />
+              <TableState
+                colSpan={6}
+                loading={loading}
+                error={error}
+                empty={(data ?? []).length === 0}
+                emptyMessage={query ? undefined : "Seleccione una comisión o un alumno para ver sus inscripciones."}
+              />
               {!loading &&
                 data?.map((e) => (
                   <TableRow key={e.id}>
