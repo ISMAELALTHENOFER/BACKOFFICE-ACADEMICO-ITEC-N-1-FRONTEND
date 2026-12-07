@@ -49,6 +49,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         })
       } else {
         setUser(null)
+        // Cookie without a stored token (storage cleared, other tab logged out): the session is unusable.
+        if (!storedToken && document.cookie.includes("auth-token=")) {
+          document.cookie = "auth-token=; Path=/; Max-Age=0; SameSite=Lax"
+          window.location.replace("/login")
+        }
       }
     }
 

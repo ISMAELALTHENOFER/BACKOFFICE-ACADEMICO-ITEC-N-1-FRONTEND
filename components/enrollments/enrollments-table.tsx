@@ -21,13 +21,12 @@ export default function EnrollmentsTable() {
   const [studentId, setStudentId] = useState("")
   const [enrollOpen, setEnrollOpen] = useState(false)
 
-  const params = new URLSearchParams()
-  if (commissionId) params.set("commissionId", commissionId)
-  if (studentId) params.set("studentId", studentId)
-  const query = params.toString()
-
-  // The API requires a commission or student filter.
-  const { data, loading, error, reload } = useFetch<EnrollmentResponse[]>(query ? `/enrollments?${query}` : null)
+  // The API accepts one filter: with both, fetch the commission and narrow to the student here.
+  const query = commissionId ? `commissionId=${commissionId}` : studentId ? `studentId=${studentId}` : ""
+  const result = useFetch<EnrollmentResponse[]>(query ? `/enrollments?${query}` : null)
+  const { loading, error, reload } = result
+  const data =
+    commissionId && studentId ? result.data?.filter((e) => e.studentId === Number(studentId)) : result.data
   const students = useFetch<StudentResponse[]>("/students")
   const commissions = useCommissions()
 
