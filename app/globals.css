@@ -66,3 +66,11 @@
     cursor: not-allowed;
   }
 }
+
+/* Sonner's rich colors fall just under 4.5:1 on their tinted backgrounds; darken the text. */
+html [data-sonner-toaster][data-sonner-theme="light"] {
+  --success-text: hsl(140 100% 22%);
+  --error-text: hsl(0 85% 38%);
+  --warning-text: hsl(31 92% 30%);
+  --info-text: hsl(210 92% 35%);
+}

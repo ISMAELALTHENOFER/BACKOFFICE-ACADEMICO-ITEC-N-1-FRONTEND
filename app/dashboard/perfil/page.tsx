@@ -47,7 +47,7 @@ export default function PerfilPage() {
           <strong>Roles disponibles:</strong>
           <ul className="list-disc list-inside">
             {usuario.roles.length > 0 ? (
-              usuario.roles.map((rol, idx) => <li key={idx}>{rol}</li>)
+              usuario.roles.map((rol, idx) => <li key={idx}>{roleLabels[rol as Role] ?? rol}</li>)
             ) : (
               <li>No se encontraron roles</li>
             )}
